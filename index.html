@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C-SSRS Screen Version</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #FFFF00;
+    --yellow-light: #FFFF00;
+    --orange: #FFC000;
+    --orange-light: #FFC000;
+    --red: #FF0000;
+    --red-light: #FF0000;
+    --border: #000000;
+    --bg: #f4f1ec;
+    --form-bg: #ffffff;
+    --text: #000000;
+    --text-muted: #333;
+    --accent: #1565C0;
+  }
+
+  html {
+    font-size: 15px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1a1a1a;
+    border-bottom: 3px solid var(--yellow);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .toolbar-title {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .toolbar-actions { display: flex; gap: 8px; }
+
+  .btn {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 7px 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-print {
+    background: var(--yellow);
+    color: #1a1a1a;
+  }
+  .btn-print:hover { background: #f5cb00; transform: translateY(-1px); }
+
+  .btn-clear {
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+  .btn-clear:hover { color: var(--red); border-color: var(--red); }
+
+  /* ── Page container ── */
+  .page-wrap {
+    max-width: 820px;
+    margin: 32px auto 60px;
+    padding: 0 16px;
+  }
+
+  .form-page {
+    background: var(--form-bg);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 8px 30px rgba(0,0,0,0.06);
+    border: 1px solid #ddd;
+    padding: 40px 44px 36px;
+  }
+
+  /* ── Header ── */
+  .form-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-header h1 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .form-header .subtitle {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+
+  /* ── Patient info fields ── */
+  .patient-info {
+    display: grid;
+    grid-template-columns: 1fr 160px 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .field-group label {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .field-group input[type="text"],
+  .field-group input[type="date"] {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    padding: 5px 8px;
+    border: 1.5px solid #ccc;
+    border-radius: 3px;
+    background: #fafafa;
+    transition: border-color 0.15s;
+  }
+
+  .field-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  /* ── Main table ── */
+  .form-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid var(--border);
+  }
+
+  .form-table td,
+  .form-table th {
+    border: 1.5px solid var(--border);
+    padding: 10px 12px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .col-question { width: auto; }
+  .col-yes { width: 48px; text-align: center !important; }
+  .col-no { width: 48px; text-align: center !important; }
+
+  .header-row th {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #f8f8f8;
+  }
+
+  .header-row .past-month {
+    text-align: center !important;
+    font-size: 0.8rem;
+  }
+
+  .instruction-row td {
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 7px 12px;
+    background: #fafafa;
+  }
+
+  /* ── Question rows ── */
+  .q-row td { position: relative; }
+
+  .q-number {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-right: 4px;
+  }
+
+  .q-text {
+    font-weight: 700;
+    font-style: italic;
+    text-decoration: underline;
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+
+  .q-subtext {
+    display: block;
+    margin-top: 6px;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  .q-instruction {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-style: normal;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .highlight-yellow { background: var(--yellow); }
+  .highlight-orange { background: var(--orange); }
+  .highlight-red { background: var(--red); }
+
+  /* ── Radio buttons ── */
+  .radio-cell {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 0 !important;
+  }
+
+  .radio-cell label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  .radio-cell label:hover { background: rgba(0,0,0,0.04); }
+
+  .radio-cell input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .radio-box {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    background: #fff;
+    box-sizing: border-box;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+
+  .radio-cell input[type="radio"]:checked + .radio-box {
+    border-color: #000;
+  }
+
+  .radio-cell input[type="radio"]:checked + .radio-box::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: #000;
+    border-radius: 50%;
+  }
+
+  .radio-cell input[type="radio"]:focus-visible + .radio-box {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Conditional rows ── */
+  .conditional-row {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+  }
+
+  .conditional-row.visible {
+    max-height: 300px;
+    opacity: 1;
+  }
+
+  .conditional-row.visible td {
+    border-width: 1.5px;
+  }
+
+  .conditional-row:not(.visible) td {
+    padding: 0 12px;
+    border-top-width: 0;
+    border-bottom-width: 0;
+  }
+
+  /* ── Question 6 section ── */
+  .q6-section {
+    border: 2px solid var(--border);
+    margin-top: 20px;
+  }
+
+  .q6-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .q6-table td, .q6-table th {
+    border: 1.5px solid var(--border);
+    padding: 10px 12px;
+    vertical-align: top;
+  }
+
+  .q6-header-row td,
+  .q6-header-row th {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 6px 10px;
+  }
+
+  .q6-header-row td:first-child {
+    background: #f8f8f8;
+  }
+
+  .q6-question-cell {
+    vertical-align: top;
+  }
+
+  .q6-main-cell,
+  .q6-sub-cell {
+    width: 48px;
+  }
+
+  .q6-sub-cell label {
+    min-height: 44px;
+  }
+
+  .q6-examples {
+    font-size: 0.9rem;
+    margin-top: 8px;
+    line-height: 1.45;
+    color: var(--text);
+    font-weight: 400;
+    font-style: normal;
+    text-decoration: none;
+  }
+
+  .q6-followup {
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  .q6-followup-label { font-weight: 700; }
+
+  .q6-followup .q-text {
+    font-size: 0.95rem;
+  }
+
+  /* Hide q6-sub-row on screen until Q6 is YES */
+  .q6-sub-row {
+    visibility: hidden;
+  }
+  .q6-sub-row.visible {
+    visibility: visible;
+  }
+
+  /* ── Risk Level ── */
+  .risk-section {
+    margin-top: 24px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .risk-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+  }
+
+  .risk-swatch {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #000;
+    flex-shrink: 0;
+  }
+
+  .risk-low .risk-swatch { background: var(--yellow); }
+  .risk-moderate .risk-swatch { background: var(--orange); }
+  .risk-high .risk-swatch { background: var(--red); }
+
+  .risk-item.active {
+    transform: scale(1.05);
+  }
+
+  .risk-low.active {
+    background: #FFFDE0;
+    border-color: var(--yellow);
+  }
+
+  .risk-moderate.active {
+    background: #FFF3D0;
+    border-color: var(--orange);
+  }
+
+  .risk-high.active {
+    background: #FFE0E0;
+    border-color: var(--red);
+  }
+
+  .risk-item:not(.active) {
+    opacity: 0.45;
+  }
+
+  .risk-item.none-selected {
+    opacity: 1;
+  }
+
+  /* ── Footer ── */
+  .form-footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.55;
+    border-top: 1px solid #ddd;
+    padding-top: 16px;
+  }
+
+  /* ── Print Styles ── */
+  @media print {
+    @page {
+      size: letter;
+      margin: 0.4in;
+    }
+    /* Force all elements to print their backgrounds/colors exactly */
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .page-wrap { margin: 0; padding: 0; max-width: 100%; }
+    .form-page {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+    }
+    .form-header h1 { font-size: 1.05rem; }
+    .form-header .subtitle { font-size: 0.95rem; }
+    .patient-info { margin-bottom: 12px; padding-bottom: 10px; }
+    .form-table td:not(.radio-cell), .form-table th,
+    .q6-table td:not(.radio-cell), .q6-table th {
+      padding: 6px 10px !important;
+    }
+    .radio-cell {
+      padding: 0 !important;
+    }
+    .radio-box {
+      border-color: #000 !important;
+    }
+    .radio-cell input[type="radio"]:checked + .radio-box::after {
+      background: #000 !important;
+    }
+    .highlight-yellow { background: var(--yellow) !important; }
+    .highlight-orange { background: var(--orange) !important; }
+    .highlight-red { background: var(--red) !important; }
+    /* Put background on label too since td backgrounds can be dropped in print */
+    .radio-cell.highlight-yellow label { background: var(--yellow) !important; }
+    .radio-cell.highlight-orange label { background: var(--orange) !important; }
+    .radio-cell.highlight-red label { background: var(--red) !important; }
+    .risk-low.active { background: #FFFDE0 !important; }
+    .risk-moderate.active { background: #FFF3D0 !important; }
+    .risk-high.active { background: #FFE0E0 !important; }
+    .risk-low .risk-swatch { background: var(--yellow) !important; }
+    .risk-moderate .risk-swatch { background: var(--orange) !important; }
+    .risk-high .risk-swatch { background: var(--red) !important; }
+    /* Always show conditional rows in print so the form matches the original */
+    .conditional-row {
+      max-height: none !important;
+      opacity: 1 !important;
+      overflow: visible !important;
+    }
+    .conditional-row td:not(.radio-cell) {
+      border-width: 1.5px !important;
+      padding: 6px 10px !important;
+    }
+    .conditional-row td.radio-cell {
+      border-width: 1.5px !important;
+      padding: 0 !important;
+    }
+    /* Always show Q6 sub-question row in print */
+    .q6-sub-row {
+      visibility: visible !important;
+    }
+    /* Force explicit borders on all table cells for print - fixes disappearing lines */
+    .form-table, .q6-table {
+      border: 2px solid #000 !important;
+    }
+    .form-table td, .form-table th,
+    .q6-table td, .q6-table th {
+      border: 1.5px solid #000 !important;
+    }
+    .field-group input { border: none !important; background: none !important; padding-left: 0 !important; }
+    /* Hide footer and tighten spacing so form fits on one page */
+    .form-footer { display: none !important; }
+    .risk-section { margin-top: 14px; }
+    .q6-section { margin-top: 12px; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 700px) {
+    .form-page { padding: 20px 16px; }
+    .patient-info { grid-template-columns: 1fr; }
+    .toolbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <span class="toolbar-title">C-SSRS Screen Version</span>
+  <div class="toolbar-actions">
+    <button class="btn btn-clear" onclick="clearForm()">Clear Form</button>
+    <button class="btn btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+</div>
+
+<!-- Form Page -->
+<div class="page-wrap">
+  <div class="form-page">
+
+    <!-- Header -->
+    <div class="form-header">
+      <h1>Columbia-Suicide Severity Rating Scale</h1>
+      <div class="subtitle">Screen Version - Recent</div>
+    </div>
+
+    <!-- Patient Info -->
+    <div class="patient-info">
+      <div class="field-group">
+        <label for="patient-name">Patient Name</label>
+        <input type="text" id="patient-name" placeholder="">
+      </div>
+      <div class="field-group">
+        <label for="eval-date">Date</label>
+        <input type="date" id="eval-date">
+      </div>
+      <div class="field-group">
+        <label for="clinician-name">Clinician</label>
+        <input type="text" id="clinician-name" placeholder="">
+      </div>
+    </div>
+
+    <!-- Main Questions Table (1-5) -->
+    <table class="form-table" role="grid">
+      <!-- Column header row -->
+      <tr class="header-row">
+        <th class="col-question">Suicide Ideation Definitions and Prompts</th>
+        <th class="past-month" colspan="2">Past<br>month</th>
+      </tr>
+      <tr class="header-row">
+        <td class="col-question" style="font-weight:700; font-size:0.88rem;">Ask questions that are <strong>bolded</strong> and <u>underlined</u>.</td>
+        <th class="col-yes">YES</th>
+        <th class="col-no">NO</th>
+      </tr>
+
+      <!-- Instruction -->
+      <tr class="instruction-row">
+        <td colspan="3">Ask Questions 1 and 2</td>
+      </tr>
+
+      <!-- Q1 -->
+      <tr class="q-row" id="q1-row">
+        <td>
+          <span class="q-number">1)</span>
+          <span class="q-text">Have you wished you were dead or wished you could go to sleep and not wake up?</span>
+        </td>
+        <td class="radio-cell highlight-yellow">
+          <label><input type="radio" name="q1" value="yes" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+        <td class="radio-cell">
+          <label><input type="radio" name="q1" value="no" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+      </tr>
+
+      <!-- Q2 -->
+      <tr class="q-row" id="q2-row">
+        <td>
+          <span class="q-number">2)</span>
+          <span class="q-text">Have you actually had any thoughts of killing yourself?</span>
+        </td>
+        <td class="radio-cell highlight-yellow">
+          <label><input type="radio" name="q2" value="yes" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+        <td class="radio-cell">
+          <label><input type="radio" name="q2" value="no" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+      </tr>
+
+      <!-- Instruction between Q2 and Q3 -->
+      <tr class="instruction-row">
+        <td colspan="3">If YES to 2, ask questions 3, 4, 5, and 6. &nbsp;If NO to 2, go directly to question 6.</td>
+      </tr>
+
+      <!-- Q3 (conditional) -->
+      <tr class="q-row conditional-row" id="q3-row">
+        <td>
+          <span class="q-number">3)</span>
+          <span class="q-text">Have you been thinking about how you might do this?</span>
+          <span class="q-subtext">E.g. &ldquo;I thought about taking an overdose but I never made a specific plan as to when where or how I would actually do it&hellip;.and I would never go through with it.&rdquo;</span>
+        </td>
+        <td class="radio-cell highlight-orange">
+          <label><input type="radio" name="q3" value="yes" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+        <td class="radio-cell">
+          <label><input type="radio" name="q3" value="no" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+      </tr>
+
+      <!-- Q4 (conditional) -->
+      <tr class="q-row conditional-row" id="q4-row">
+        <td>
+          <span class="q-number">4)</span>
+          <span class="q-text">Have you had these thoughts and had some intention of acting on them?</span>
+          <span class="q-subtext">As opposed to &ldquo;I have the thoughts but I definitely will not do anything about them.&rdquo;</span>
+        </td>
+        <td class="radio-cell highlight-red">
+          <label><input type="radio" name="q4" value="yes" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+        <td class="radio-cell">
+          <label><input type="radio" name="q4" value="no" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+      </tr>
+
+      <!-- Q5 (conditional) -->
+      <tr class="q-row conditional-row" id="q5-row">
+        <td>
+          <span class="q-number">5)</span>
+          <span class="q-text">Have you started to work out or worked out the details of how to kill yourself? Do you intend to carry out this plan?</span>
+        </td>
+        <td class="radio-cell highlight-red">
+          <label><input type="radio" name="q5" value="yes" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+        <td class="radio-cell">
+          <label><input type="radio" name="q5" value="no" onchange="updateForm()"><span class="radio-box"></span></label>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Question 6 (separate bordered section) -->
+    <div class="q6-section">
+      <table class="q6-table" role="grid">
+        <tr class="q6-header-row">
+          <td>&nbsp;</td>
+          <th class="col-yes">YES</th>
+          <th class="col-no">NO</th>
+        </tr>
+        <tr class="q-row q6-main-row">
+          <td rowspan="2" class="q6-question-cell">
+            <span class="q-number">6)</span>
+            <span class="q-text">Have you ever done anything, started to do anything, or prepared to do anything to end your life?</span>
+            <p class="q6-examples">Examples: Collected pills, obtained a gun, gave away valuables, wrote a will or suicide note, took out pills but didn&rsquo;t swallow any, held a gun but changed your mind or it was grabbed from your hand, went to the roof but didn&rsquo;t jump; or actually took pills, tried to shoot yourself, cut yourself, tried to hang yourself, etc.</p>
+            <div class="q6-followup">
+              <span class="q6-followup-label">If YES, ask: </span>
+              <span class="q-text" style="font-size:0.93rem;">Was this within the past three months?</span>
+            </div>
+          </td>
+          <td class="radio-cell q6-main-cell">
+            <label><input type="radio" name="q6" value="yes" onchange="updateForm()"><span class="radio-box"></span></label>
+          </td>
+          <td class="radio-cell q6-main-cell">
+            <label><input type="radio" name="q6" value="no" onchange="updateForm()"><span class="radio-box"></span></label>
+          </td>
+        </tr>
+        <tr class="q6-sub-row" id="q6-sub-row">
+          <td class="radio-cell highlight-red q6-sub-cell">
+            <label><input type="radio" name="q6sub" value="yes" onchange="updateForm()"><span class="radio-box"></span></label>
+          </td>
+          <td class="radio-cell highlight-orange q6-sub-cell">
+            <label><input type="radio" name="q6sub" value="no" onchange="updateForm()"><span class="radio-box"></span></label>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Risk Level -->
+    <div class="risk-section" id="risk-section">
+      <div class="risk-item risk-low none-selected" id="risk-low">
+        <span class="risk-swatch"></span>
+        Low Risk
+      </div>
+      <div class="risk-item risk-moderate none-selected" id="risk-moderate">
+        <span class="risk-swatch"></span>
+        Moderate Risk
+      </div>
+      <div class="risk-item risk-high none-selected" id="risk-high">
+        <span class="risk-swatch"></span>
+        High Risk
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="form-footer">
+      For inquiries and training information contact: Kelly Posner, Ph.D.<br>
+      New York State Psychiatric Institute, 1051 Riverside Drive, New York, New York, 10032; posnerk@nyspi.columbia.edu<br>
+      &copy; 2008 The Research Foundation for Mental Hygiene, Inc.
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Set today's date as default
+  document.getElementById('eval-date').valueAsDate = new Date();
+
+  function getVal(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : null;
+  }
+
+  function updateForm() {
+    const q1 = getVal('q1');
+    const q2 = getVal('q2');
+    const q3 = getVal('q3');
+    const q4 = getVal('q4');
+    const q5 = getVal('q5');
+    const q6 = getVal('q6');
+    const q6sub = getVal('q6sub');
+
+    // Show/hide Q3-Q5 based on Q2
+    const conditionalRows = document.querySelectorAll('.conditional-row');
+    conditionalRows.forEach(row => {
+      if (q2 === 'yes') {
+        row.classList.add('visible');
+      } else {
+        row.classList.remove('visible');
+        // Clear Q3-Q5 if Q2 is not yes
+        if (q2 === 'no') {
+          ['q3', 'q4', 'q5'].forEach(q => {
+            const radios = document.querySelectorAll(`input[name="${q}"]`);
+            radios.forEach(r => r.checked = false);
+          });
+        }
+      }
+    });
+
+    // Show/hide Q6 sub-question row
+    const q6SubRow = document.getElementById('q6-sub-row');
+    if (q6 === 'yes') {
+      q6SubRow.classList.add('visible');
+    } else {
+      q6SubRow.classList.remove('visible');
+      const radios = document.querySelectorAll('input[name="q6sub"]');
+      radios.forEach(r => r.checked = false);
+    }
+
+    // Calculate risk level
+    updateRisk(q1, q2, q3, q4, q5, q6, q6sub);
+  }
+
+  function updateRisk(q1, q2, q3, q4, q5, q6, q6sub) {
+    const lowEl = document.getElementById('risk-low');
+    const modEl = document.getElementById('risk-moderate');
+    const highEl = document.getElementById('risk-high');
+
+    // Reset
+    [lowEl, modEl, highEl].forEach(el => {
+      el.classList.remove('active', 'none-selected');
+    });
+
+    // Determine if any question has been answered
+    const anyAnswered = q1 || q2 || q6;
+
+    if (!anyAnswered) {
+      [lowEl, modEl, highEl].forEach(el => el.classList.add('none-selected'));
+      return;
+    }
+
+    // High risk: Q4 yes, Q5 yes, or (Q6 yes AND within past 3 months)
+    if (q4 === 'yes' || q5 === 'yes' || (q6 === 'yes' && q6sub === 'yes')) {
+      highEl.classList.add('active');
+    }
+    // Moderate risk: Q3 yes, or (Q6 yes AND not within past 3 months)
+    else if (q3 === 'yes' || (q6 === 'yes' && q6sub === 'no')) {
+      modEl.classList.add('active');
+    }
+    // Low risk: Q1 or Q2 yes only
+    else if (q1 === 'yes' || q2 === 'yes') {
+      lowEl.classList.add('active');
+    }
+    // All answered no
+    else {
+      [lowEl, modEl, highEl].forEach(el => el.classList.add('none-selected'));
+    }
+  }
+
+  function clearForm() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.getElementById('patient-name').value = '';
+    document.getElementById('clinician-name').value = '';
+    document.getElementById('eval-date').valueAsDate = new Date();
+
+    document.querySelectorAll('.conditional-row').forEach(r => r.classList.remove('visible'));
+    document.getElementById('q6-sub-row').classList.remove('visible');
+
+    [document.getElementById('risk-low'),
+     document.getElementById('risk-moderate'),
+     document.getElementById('risk-high')].forEach(el => {
+      el.classList.remove('active');
+      el.classList.add('none-selected');
+    });
+  }
+</script>
+
+</body>
+</html>
