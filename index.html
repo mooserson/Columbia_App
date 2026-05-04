@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C-SSRS Screen Version</title>
+<title>NTDSE Risk Assessment</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
@@ -103,6 +103,10 @@
     border: 1px solid #ddd;
     padding: 40px 44px 36px;
   }
+
+  .form-page + .form-page { margin-top: 28px; }
+
+  .form-page > .step-banner:first-child { margin-top: 0; }
 
   /* ── Header ── */
   .form-header {
@@ -496,6 +500,9 @@
       border: none;
       padding: 0;
     }
+    .form-page + .form-page {
+      margin-top: 0;
+    }
     .form-header h1 { font-size: 1.05rem; }
     .form-header .subtitle { font-size: 0.95rem; }
     .patient-info { margin-bottom: 12px; padding-bottom: 10px; }
@@ -558,11 +565,396 @@
     .q6-section { margin-top: 12px; }
   }
 
+  /* ── Step sections ── */
+  .step-banner {
+    margin-top: 28px;
+    background: #e8e8e8;
+    border: 2px solid var(--border);
+    border-bottom: none;
+    padding: 8px 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .step-banner .step-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin-top: 2px;
+    color: var(--text-muted);
+  }
+
+  .step-body {
+    border: 2px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  .step-body + .step-banner { margin-top: 24px; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+  }
+
+  .col-block h3 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .col-block + .col-block-h-spacer { margin-top: 12px; }
+
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+  }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .check-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    flex: 1;
+  }
+  .check-list input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 3px 0 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #000;
+  }
+
+  .access-lethal-row {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .access-lethal-row label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .access-lethal-row input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 3px 0 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #000;
+  }
+
+  /* ── Step 3: Ideation Intensity ── */
+  .intensity-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid var(--border);
+  }
+  .intensity-table td, .intensity-table th {
+    border: 1.5px solid var(--border);
+    padding: 8px 10px;
+    vertical-align: top;
+  }
+  .intensity-row .intensity-label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  .intensity-row .intensity-q {
+    font-style: italic;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+  }
+  .intensity-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+    font-size: 0.9rem;
+  }
+  .intensity-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .intensity-options input[type="radio"] {
+    width: 13px;
+    height: 13px;
+    margin: 3px 0 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #000;
+  }
+  .intensity-score-cell {
+    width: 80px;
+    text-align: center;
+    vertical-align: middle !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: #fafafa;
+  }
+  .intensity-total-row td {
+    background: #f0f0f0;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: right;
+  }
+  .intensity-total-row .intensity-total-value {
+    text-align: center;
+    font-size: 1.2rem;
+  }
+
+  /* ── Step 4: Risk Stratification ── */
+  .triage-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid var(--border);
+    margin-top: 12px;
+  }
+  .triage-table th, .triage-table td {
+    border: 1.5px solid var(--border);
+    padding: 10px 12px;
+    vertical-align: top;
+  }
+  .triage-table thead th {
+    background: #e8e8e8;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .triage-row.high td:first-child { background: #FFE0E0; }
+  .triage-row.moderate td:first-child { background: #FFF3D0; }
+  .triage-row.low td:first-child { background: #FFFDE0; }
+
+  .triage-level-title {
+    font-weight: 700;
+    text-decoration: underline;
+    margin-bottom: 6px;
+    font-size: 0.98rem;
+  }
+  .triage-row.active td:first-child {
+    border-left-width: 5px;
+    border-left-color: #000;
+  }
+  .triage-row.high.active td:first-child { background: #FFB0B0; }
+  .triage-row.moderate.active td:first-child { background: #FFD98A; }
+  .triage-row.low.active td:first-child { background: #FFF59A; }
+
+  /* ── Step 5: Documentation ── */
+  .doc-risk-row {
+    display: flex;
+    gap: 22px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .doc-risk-row label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .doc-risk-row input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    accent-color: #000;
+  }
+
+  .field-label {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .clinical-notes {
+    width: 100%;
+    min-height: 110px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    padding: 8px 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 3px;
+    background: #fafafa;
+    resize: vertical;
+    line-height: 1.45;
+  }
+  .clinical-notes:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  .doc-checklist {
+    margin-top: 14px;
+  }
+  .doc-checklist .check-list {
+    margin-left: 0;
+  }
+  .doc-checklist .nested {
+    margin-left: 22px;
+  }
+
+  /* ── Threat Assessment ── */
+  .threat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+  }
+  .threat-grid .full {
+    grid-column: 1 / -1;
+  }
+  .threat-grid input[type="text"],
+  .threat-grid input[type="date"] {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    padding: 5px 8px;
+    border: 1.5px solid #ccc;
+    border-radius: 3px;
+    background: #fafafa;
+    width: 100%;
+  }
+  .threat-grid input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  .threat-section-title {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 14px 0 6px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+  }
+  .threat-section-title:first-child { border-top: none; padding-top: 0; }
+
+  .checkbox-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 18px;
+  }
+  .checkbox-grid-2 input[type="checkbox"] {
+    accent-color: #000;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .other-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid #999;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 1px 4px;
+    margin-left: 4px;
+  }
+  .other-input:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+
+  .summary-textarea {
+    width: 100%;
+    min-height: 70px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    padding: 6px 9px;
+    border: 1.5px solid #ccc;
+    border-radius: 3px;
+    background: #fafafa;
+    resize: vertical;
+    margin-top: 4px;
+  }
+  .summary-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  .threat-line-input {
+    border: none;
+    border-bottom: 1px solid #999;
+    background: transparent;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    padding: 2px 4px;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .threat-line-input:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── Print: page breaks between major steps ── */
+  @media print {
+    .step-banner {
+      page-break-after: avoid; break-after: avoid;
+      page-break-inside: avoid; break-inside: avoid;
+    }
+    .intensity-row { page-break-inside: avoid; break-inside: avoid; }
+    .triage-row { page-break-inside: avoid; break-inside: avoid; }
+    .triage-intro-row { page-break-inside: avoid; break-inside: avoid; }
+    .pb-before { page-break-before: always; break-before: page; }
+    .clinical-notes, .summary-textarea {
+      border: 1px solid #999 !important;
+      background: #fff !important;
+    }
+    .threat-grid input[type="text"],
+    .threat-grid input[type="date"] {
+      border: none !important;
+      border-bottom: 1px solid #000 !important;
+      background: none !important;
+      border-radius: 0 !important;
+    }
+    .triage-row.active td:first-child {
+      border-left-width: 5px !important;
+      border-left-color: #000 !important;
+    }
+    .triage-row.high td:first-child { background: #FFE0E0 !important; }
+    .triage-row.moderate td:first-child { background: #FFF3D0 !important; }
+    .triage-row.low td:first-child { background: #FFFDE0 !important; }
+    .triage-row.high.active td:first-child { background: #FFB0B0 !important; }
+    .triage-row.moderate.active td:first-child { background: #FFD98A !important; }
+    .triage-row.low.active td:first-child { background: #FFF59A !important; }
+    .form-footer { display: block !important; margin-top: 18px; }
+  }
+
   /* ── Responsive ── */
   @media (max-width: 700px) {
     .form-page { padding: 20px 16px; }
     .patient-info { grid-template-columns: 1fr; }
     .toolbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .two-col, .threat-grid, .checkbox-grid-2, .intensity-options { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -570,7 +962,7 @@
 
 <!-- Toolbar -->
 <div class="toolbar">
-  <span class="toolbar-title">C-SSRS Screen Version</span>
+  <span class="toolbar-title">NTDSE Risk Assessment</span>
   <div class="toolbar-actions">
     <button class="btn btn-clear" onclick="clearForm()">Clear Form</button>
     <button class="btn btn-print" onclick="window.print()">Print / Save as PDF</button>
@@ -583,8 +975,8 @@
 
     <!-- Header -->
     <div class="form-header">
-      <h1>Columbia-Suicide Severity Rating Scale</h1>
-      <div class="subtitle">Screen Version - Recent</div>
+      <h1>NTDSE Risk Assessment</h1>
+      <div class="subtitle">Risk Assessment Levels &amp; Protocol</div>
     </div>
 
     <!-- Patient Info -->
@@ -601,6 +993,14 @@
         <label for="clinician-name">Clinician</label>
         <input type="text" id="clinician-name" placeholder="">
       </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- STEP 1: Identify Risk Factors                       -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="step-banner">
+      Step 1: Identify Risk Factors — Suicidal Ideation Severity &amp; Behavior (C-SSRS)
+      <span class="step-sub">Ask questions that are <strong>bolded</strong> and <u>underlined</u>. Past month.</span>
     </div>
 
     <!-- Main Questions Table (1-5) -->
@@ -735,7 +1135,7 @@
       </table>
     </div>
 
-    <!-- Risk Level -->
+    <!-- Risk Level legend (auto-calculated from Q1-Q6 above) -->
     <div class="risk-section" id="risk-section">
       <div class="risk-item risk-low none-selected" id="risk-low">
         <span class="risk-swatch"></span>
@@ -751,11 +1151,446 @@
       </div>
     </div>
 
+  </div>
+  <div class="form-page">
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- STEP 1 (continued): Risk Factors Checklist          -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="step-banner">
+      Step 1 (continued): Risk Factors
+      <span class="step-sub">Check all that apply.</span>
+    </div>
+    <div class="step-body">
+      <div class="two-col">
+        <div>
+          <div class="col-block">
+            <h3>Current and Past Psychiatric Dx</h3>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="rf_dx_mood">Mood Disorder</label></li>
+              <li><label><input type="checkbox" name="rf_dx_psychotic">Psychotic disorder</label></li>
+              <li><label><input type="checkbox" name="rf_dx_substance">Alcohol/substance abuse disorders</label></li>
+              <li><label><input type="checkbox" name="rf_dx_ptsd">PTSD</label></li>
+              <li><label><input type="checkbox" name="rf_dx_adhd">ADHD</label></li>
+              <li><label><input type="checkbox" name="rf_dx_tbi">TBI</label></li>
+              <li><label><input type="checkbox" name="rf_dx_clusterb">Cluster B Personality disorders or traits (i.e., Borderline, Antisocial, Histrionic &amp; Narcissistic)</label></li>
+              <li><label><input type="checkbox" name="rf_dx_conduct">Conduct problems (antisocial behavior, aggression, impulsivity)</label></li>
+              <li><label><input type="checkbox" name="rf_dx_recent">Recent onset</label></li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Presenting Symptoms</h3>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="rf_sx_anhedonia">Anhedonia</label></li>
+              <li><label><input type="checkbox" name="rf_sx_impulsivity">Impulsivity</label></li>
+              <li><label><input type="checkbox" name="rf_sx_hopeless">Hopelessness or despair</label></li>
+              <li><label><input type="checkbox" name="rf_sx_anxiety">Anxiety and/or panic</label></li>
+              <li><label><input type="checkbox" name="rf_sx_insomnia">Insomnia</label></li>
+              <li><label><input type="checkbox" name="rf_sx_command">Command hallucinations</label></li>
+              <li><label><input type="checkbox" name="rf_sx_psychosis">Psychosis</label></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="col-block">
+            <h3>Family History</h3>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="rf_fh_suicide">Suicide</label></li>
+              <li><label><input type="checkbox" name="rf_fh_behavior">Suicidal behavior</label></li>
+              <li><label><input type="checkbox" name="rf_fh_axis1">Axis I psychiatric diagnoses requiring hospitalization</label></li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Precipitants/Stressors</h3>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="rf_pr_trigger">Triggering events leading to humiliation, shame, and/or despair (e.g. loss of relationship, financial or health status) (real or anticipated)</label></li>
+              <li><label><input type="checkbox" name="rf_pr_pain">Chronic physical pain or other acute medical problem (e.g. CNS disorders)</label></li>
+              <li><label><input type="checkbox" name="rf_pr_abuse">Sexual/physical abuse</label></li>
+              <li><label><input type="checkbox" name="rf_pr_substance">Substance intoxication or withdrawal</label></li>
+              <li><label><input type="checkbox" name="rf_pr_pending">Pending incarceration or homelessness</label></li>
+              <li><label><input type="checkbox" name="rf_pr_legal">Legal problems</label></li>
+              <li><label><input type="checkbox" name="rf_pr_supports">Inadequate social supports</label></li>
+              <li><label><input type="checkbox" name="rf_pr_isolation">Social isolation</label></li>
+              <li><label><input type="checkbox" name="rf_pr_burden">Perceived burden on others</label></li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Change in Treatment</h3>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="rf_tx_discharge">Recent inpatient discharge</label></li>
+              <li><label><input type="checkbox" name="rf_tx_change">Change in provider or treatment (i.e., medications, psychotherapy, milieu)</label></li>
+              <li><label><input type="checkbox" name="rf_tx_dissatisfied">Hopeless or dissatisfied with provider or treatment</label></li>
+              <li><label><input type="checkbox" name="rf_tx_noncompliant">Non-compliant or not receiving treatment</label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="access-lethal-row">
+        <label>
+          <input type="checkbox" name="rf_lethal">
+          <span><strong>Access to lethal methods:</strong> Ask <u>specifically</u> about presence or absence of a firearm in the home or ease of accessing.</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- STEP 2: Protective Factors                          -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="step-banner">
+      Step 2: Identify Protective Factors
+      <span class="step-sub">Protective factors may not counteract significant acute suicide risk factors.</span>
+    </div>
+    <div class="step-body">
+      <div class="two-col">
+        <div class="col-block">
+          <h3>Internal</h3>
+          <ul class="check-list">
+            <li><label><input type="checkbox" name="pf_int_cope">Ability to cope with stress</label></li>
+            <li><label><input type="checkbox" name="pf_int_frustration">Frustration tolerance</label></li>
+            <li><label><input type="checkbox" name="pf_int_religious">Religious beliefs</label></li>
+            <li><label><input type="checkbox" name="pf_int_fear">Fear of death or the actual act of killing self</label></li>
+            <li><label><input type="checkbox" name="pf_int_reasons">Identifies reasons for living</label></li>
+          </ul>
+        </div>
+        <div class="col-block">
+          <h3>External</h3>
+          <ul class="check-list">
+            <li><label><input type="checkbox" name="pf_ext_cultural">Cultural, spiritual and/or moral attitudes against suicide</label></li>
+            <li><label><input type="checkbox" name="pf_ext_children">Responsibility to children</label></li>
+            <li><label><input type="checkbox" name="pf_ext_pets">Beloved pets</label></li>
+            <li><label><input type="checkbox" name="pf_ext_network">Supportive social network of family or friends</label></li>
+            <li><label><input type="checkbox" name="pf_ext_therapy">Positive therapeutic relationships</label></li>
+            <li><label><input type="checkbox" name="pf_ext_engaged">Engaged in work or school</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="form-page">
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- STEP 3: Ideation Intensity                          -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="step-banner">
+      Step 3: Specific questioning about Thoughts, Plans, and Suicidal Intent
+      <span class="step-sub">(see Step 1 for Ideation Severity and Behavior)</span>
+    </div>
+    <div class="step-body" style="border-bottom: none; padding-bottom: 10px; font-size: 0.92rem; font-style: italic;">
+      If semi-structured interview is preferred to complete this section, clinicians may opt to complete C-SSRS Lifetime/Recent for comprehensive behavior/lethality assessment.
+    </div>
+    <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 0.85rem; font-weight: 700; padding: 8px 14px; background: #f0f0f0; border: 2px solid var(--border); border-bottom: none;">
+      C-SSRS Suicidal Ideation Intensity (with respect to the most severe ideation 1–5 above) — <span style="font-weight: 400;">Past Month</span>
+    </div>
+    <table class="intensity-table" style="border-top: none;">
+      <tr class="intensity-row">
+        <td>
+          <div class="intensity-label">Frequency</div>
+          <div class="intensity-q">How many times have you had these thoughts?</div>
+          <div class="intensity-options">
+            <label><input type="radio" name="int_freq" value="1" onchange="updateIntensity()">(1) Less than once a week</label>
+            <label><input type="radio" name="int_freq" value="2" onchange="updateIntensity()">(2) Once a week</label>
+            <label><input type="radio" name="int_freq" value="3" onchange="updateIntensity()">(3) 2–5 times in week</label>
+            <label><input type="radio" name="int_freq" value="4" onchange="updateIntensity()">(4) Daily or almost daily</label>
+            <label><input type="radio" name="int_freq" value="5" onchange="updateIntensity()">(5) Many times each day</label>
+          </div>
+        </td>
+        <td class="intensity-score-cell" id="score_freq">—</td>
+      </tr>
+      <tr class="intensity-row">
+        <td>
+          <div class="intensity-label">Duration</div>
+          <div class="intensity-q">When you have the thoughts how long do they last?</div>
+          <div class="intensity-options">
+            <label><input type="radio" name="int_dur" value="1" onchange="updateIntensity()">(1) Fleeting — few seconds or minutes</label>
+            <label><input type="radio" name="int_dur" value="2" onchange="updateIntensity()">(2) Less than 1 hour/some of the time</label>
+            <label><input type="radio" name="int_dur" value="3" onchange="updateIntensity()">(3) 1–4 hours/a lot of time</label>
+            <label><input type="radio" name="int_dur" value="4" onchange="updateIntensity()">(4) 4–8 hours/most of day</label>
+            <label><input type="radio" name="int_dur" value="5" onchange="updateIntensity()">(5) More than 8 hours/persistent or continuous</label>
+          </div>
+        </td>
+        <td class="intensity-score-cell" id="score_dur">—</td>
+      </tr>
+      <tr class="intensity-row">
+        <td>
+          <div class="intensity-label">Controllability</div>
+          <div class="intensity-q">Could/can you stop thinking about killing yourself or wanting to die if you want to?</div>
+          <div class="intensity-options">
+            <label><input type="radio" name="int_ctrl" value="1" onchange="updateIntensity()">(1) Easily able to control thoughts</label>
+            <label><input type="radio" name="int_ctrl" value="2" onchange="updateIntensity()">(2) Can control thoughts with little difficulty</label>
+            <label><input type="radio" name="int_ctrl" value="3" onchange="updateIntensity()">(3) Can control thoughts with some difficulty</label>
+            <label><input type="radio" name="int_ctrl" value="4" onchange="updateIntensity()">(4) Can control thoughts with a lot of difficulty</label>
+            <label><input type="radio" name="int_ctrl" value="5" onchange="updateIntensity()">(5) Unable to control thoughts</label>
+            <label><input type="radio" name="int_ctrl" value="0" onchange="updateIntensity()">(0) Does not attempt to control thoughts</label>
+          </div>
+        </td>
+        <td class="intensity-score-cell" id="score_ctrl">—</td>
+      </tr>
+      <tr class="intensity-row">
+        <td>
+          <div class="intensity-label">Deterrents</div>
+          <div class="intensity-q">Are there things — anyone or anything (e.g., family, religion, pain of death) — that stopped you from wanting to die or acting on thoughts of suicide?</div>
+          <div class="intensity-options">
+            <label><input type="radio" name="int_det" value="1" onchange="updateIntensity()">(1) Deterrents definitely stopped you from attempting suicide</label>
+            <label><input type="radio" name="int_det" value="2" onchange="updateIntensity()">(2) Deterrents probably stopped you</label>
+            <label><input type="radio" name="int_det" value="3" onchange="updateIntensity()">(3) Uncertain that deterrents stopped you</label>
+            <label><input type="radio" name="int_det" value="4" onchange="updateIntensity()">(4) Deterrents most likely did not stop you</label>
+            <label><input type="radio" name="int_det" value="5" onchange="updateIntensity()">(5) Deterrents definitely did not stop you</label>
+            <label><input type="radio" name="int_det" value="0" onchange="updateIntensity()">(0) Does not apply</label>
+          </div>
+        </td>
+        <td class="intensity-score-cell" id="score_det">—</td>
+      </tr>
+      <tr class="intensity-row">
+        <td>
+          <div class="intensity-label">Reasons for Ideation</div>
+          <div class="intensity-q">What sort of reasons did you have for thinking about wanting to die or killing yourself? Was it to end the pain or stop the way you were feeling — or was it to get attention, revenge or a reaction from others? Or both?</div>
+          <div class="intensity-options">
+            <label><input type="radio" name="int_rsn" value="1" onchange="updateIntensity()">(1) Completely to get attention, revenge or a reaction from others</label>
+            <label><input type="radio" name="int_rsn" value="2" onchange="updateIntensity()">(2) Mostly to get attention, revenge or a reaction from others</label>
+            <label><input type="radio" name="int_rsn" value="3" onchange="updateIntensity()">(3) Equally to get attention, revenge or a reaction from others and to end/stop the pain</label>
+            <label><input type="radio" name="int_rsn" value="4" onchange="updateIntensity()">(4) Mostly to end or stop the pain (you couldn't go on living with the pain or how you were feeling)</label>
+            <label><input type="radio" name="int_rsn" value="5" onchange="updateIntensity()">(5) Completely to end or stop the pain (you couldn't go on living with the pain or how you were feeling)</label>
+            <label><input type="radio" name="int_rsn" value="0" onchange="updateIntensity()">(0) Does not apply</label>
+          </div>
+        </td>
+        <td class="intensity-score-cell" id="score_rsn">—</td>
+      </tr>
+      <tr class="intensity-total-row">
+        <td>Total Score</td>
+        <td class="intensity-score-cell intensity-total-value" id="score_total">—</td>
+      </tr>
+    </table>
+
+  </div>
+  <div class="form-page">
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- STEP 4: Risk Stratification & Triage                -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="step-banner">
+      Step 4: Guidelines to Determine Level of Risk and Develop Interventions to LOWER Risk Level
+    </div>
+    <table class="triage-table" style="margin-top: 0;">
+      <tbody>
+        <tr class="triage-intro-row">
+          <td colspan="2" style="padding: 12px 14px; font-size: 0.92rem;">
+            <p style="font-style: italic; line-height: 1.5;">&ldquo;The estimation of suicide risk, at the culmination of the suicide assessment, is the quintessential <u>clinical judgment</u>, since no study has identified one specific risk factor or set of risk factors as specifically predictive of suicide or other suicidal behavior.&rdquo;</p>
+            <p style="font-size: 0.82rem; margin-top: 6px; color: var(--text-muted);">From The American Psychiatric Association Practice Guidelines for the Assessment and Treatment of Patients with Suicidal Behaviors, page 24.</p>
+            <p style="font-size: 0.82rem; margin-top: 8px; color: var(--text-muted);">Risk level legend appears at the bottom of page 1; the matching triage row below is highlighted automatically.</p>
+          </td>
+        </tr>
+        <tr>
+          <th style="width:55%; background: #e8e8e8; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;">Risk Stratification</th>
+          <th style="background: #e8e8e8; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;">Triage</th>
+        </tr>
+        <tr class="triage-row high" id="triage-high">
+          <td>
+            <div class="triage-level-title">High Suicide Risk</div>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="tri_h_1">Suicidal ideation with intent or intent with plan in past month (C-SSRS Suicidal Ideation #4 or #5)</label></li>
+              <li style="font-style: italic; padding-left: 22px;">Or</li>
+              <li><label><input type="checkbox" name="tri_h_2">Suicidal behavior within past 3 months (C-SSRS Suicidal Behavior)</label></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="tri_h_a1">Initiate local psychiatric admission process</label></li>
+              <li><label><input type="checkbox" name="tri_h_a2">Stay with patient until transfer to higher level of care is complete</label></li>
+              <li><label><input type="checkbox" name="tri_h_a3">Follow-up and document outcome of emergency psychiatric evaluation</label></li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="triage-row moderate" id="triage-moderate">
+          <td>
+            <div class="triage-level-title">Moderate Suicide Risk</div>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="tri_m_1">Suicidal ideation with method, WITHOUT plan, intent or behavior in past month (C-SSRS Suicidal Ideation #3)</label></li>
+              <li style="font-style: italic; padding-left: 22px;">Or</li>
+              <li><label><input type="checkbox" name="tri_m_2">Suicidal behavior more than 3 months ago (C-SSRS Suicidal Behavior Lifetime)</label></li>
+              <li style="font-style: italic; padding-left: 22px;">Or</li>
+              <li><label><input type="checkbox" name="tri_m_3">Multiple risk factors and few protective factors</label></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="tri_m_a1">Directly address suicide risk, implementing suicide prevention strategies</label></li>
+              <li><label><input type="checkbox" name="tri_m_a2">Develop Safety Plan</label></li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="triage-row low" id="triage-low">
+          <td>
+            <div class="triage-level-title">Low Suicide Risk</div>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="tri_l_1">Wish to die or Suicidal Ideation WITHOUT method, intent, plan or behavior (C-SSRS Suicidal Ideation #1 or #2)</label></li>
+              <li style="font-style: italic; padding-left: 22px;">Or</li>
+              <li><label><input type="checkbox" name="tri_l_2">Modifiable risk factors and strong protective factors</label></li>
+              <li style="font-style: italic; padding-left: 22px;">Or</li>
+              <li><label><input type="checkbox" name="tri_l_3">No reported history of Suicidal Ideation or Behavior</label></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="check-list">
+              <li><label><input type="checkbox" name="tri_l_a1">Discretionary Outpatient Referral</label></li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- STEP 5: Documentation                               -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="step-banner">
+      Step 5: Documentation
+    </div>
+    <div class="step-body">
+      <span class="field-label">Risk Level</span>
+      <div class="doc-risk-row">
+        <label><input type="checkbox" name="doc_risk_high" id="doc_risk_high">High Suicide Risk</label>
+        <label><input type="checkbox" name="doc_risk_mod" id="doc_risk_mod">Moderate Suicide Risk</label>
+        <label><input type="checkbox" name="doc_risk_low" id="doc_risk_low">Low Suicide Risk</label>
+      </div>
+
+      <span class="field-label">Clinical Notes</span>
+      <textarea class="clinical-notes" name="clinical_notes" placeholder="Document clinical observations, assessment data, rationale…"></textarea>
+
+      <div class="doc-checklist">
+        <ul class="check-list">
+          <li><label><input type="checkbox" name="doc_obs">Your Clinical Observation</label></li>
+          <li><label><input type="checkbox" name="doc_mse">Relevant Mental Status Information</label></li>
+          <li><label><input type="checkbox" name="doc_methods">Methods of Suicide Risk Evaluation</label></li>
+          <li><label><input type="checkbox" name="doc_summary">Brief Evaluation Summary</label></li>
+        </ul>
+        <ul class="check-list nested">
+          <li><label><input type="checkbox" name="doc_warning">Warning Signs</label></li>
+          <li><label><input type="checkbox" name="doc_indicators">Risk Indicators</label></li>
+          <li><label><input type="checkbox" name="doc_protective">Protective Factors</label></li>
+          <li><label><input type="checkbox" name="doc_lethal">Access to Lethal Means</label></li>
+          <li><label><input type="checkbox" name="doc_collateral">Collateral Sources Used and Relevant Information Obtained</label></li>
+          <li><label><input type="checkbox" name="doc_data">Specific Assessment Data to Support Risk Determination</label></li>
+          <li><label><input type="checkbox" name="doc_rationale">Rationale for Actions Taken and Not Taken</label></li>
+        </ul>
+        <ul class="check-list">
+          <li><label><input type="checkbox" name="doc_crisis">Provision of Crisis Line 1-800-273-TALK(8255)</label></li>
+          <li><label><input type="checkbox" name="doc_safety">Implementation of Safety Plan (If Applicable)</label></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <div class="form-page">
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- THREAT ASSESSMENT                                   -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="step-banner">
+      Documentation of Threat Assessment
+      <span class="step-sub">To be completed by a trained professional — psychologist, social worker, counselor, administrator.</span>
+    </div>
+    <div class="step-body">
+      <div class="threat-grid">
+        <div>
+          <span class="field-label">Student Name</span>
+          <input type="text" name="ta_student_name">
+        </div>
+        <div>
+          <span class="field-label">Time/Date of Incident</span>
+          <input type="text" name="ta_incident_datetime">
+        </div>
+        <div>
+          <span class="field-label">Grade</span>
+          <input type="text" name="ta_grade">
+        </div>
+        <div>
+          <span class="field-label">IEP/504 Eligible</span>
+          <input type="text" name="ta_iep">
+        </div>
+        <div class="full">
+          <span class="field-label">Form Completed By</span>
+          <input type="text" name="ta_completed_by">
+        </div>
+      </div>
+
+      <div class="threat-section-title">Source of Referral</div>
+      <div class="checkbox-grid-2">
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_src_selfharm">Self-Harm/Behavior</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_src_self">Self Report</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_src_peer">Peer Report</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_src_staff">Staff Report</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_src_social">Social Media</label>
+      </div>
+
+      <div class="threat-section-title">Reason for Referral</div>
+      <textarea class="summary-textarea" name="ta_reason"></textarea>
+
+      <div class="threat-section-title">Risk Factors Observed or Discussed</div>
+      <div class="checkbox-grid-2">
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_threat_self" style="margin-top:3px;">Threatens to harm self</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_illness" style="margin-top:3px;">Frequent complaints of illness/aches</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_prev" style="margin-top:3px;">Previous attempts indicated</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_drug" style="margin-top:3px;">Drug/alcohol use</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_giving" style="margin-top:3px;">Giving away of possessions</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_erratic" style="margin-top:3px;">Sudden/erratic changes in behavior</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_truancy" style="margin-top:3px;">Truancy</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_running" style="margin-top:3px;">Running away/Elopement</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_self_inj" style="margin-top:3px;">Self-injurious behaviors</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_meds" style="margin-top:3px;">Changes in medication</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_helpless" style="margin-top:3px;">Feelings of helplessness/hopelessness</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_weapons" style="margin-top:3px;">Access to weapons</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_isolation" style="margin-top:3px;">Isolation from peers, family, community</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_envstress" style="margin-top:3px;">Environmental stressors</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_threat_others" style="margin-top:3px;">Threats to harm others</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_rf_other" style="margin-top:3px;">Other:<input type="text" class="other-input" name="ta_rf_other_text"></label>
+      </div>
+
+      <div class="threat-section-title">Parent/Guardian Contact</div>
+      <div class="checkbox-grid-2">
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_pg_phone">Phone</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_pg_inperson">In-person</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_pg_letter">Letter sent home</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_pg_nocontact" style="margin-top:3px;">No contact made — document attempts:<input type="text" class="other-input" name="ta_pg_attempts"></label>
+      </div>
+      <div style="margin-top: 8px;">
+        <span class="field-label">Summary of Parent/Guardian Contact</span>
+        <textarea class="summary-textarea" name="ta_pg_summary"></textarea>
+      </div>
+
+      <div class="threat-section-title">Intervention Outcomes</div>
+      <div class="checkbox-grid-2">
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_dcfs">DCFS contact</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_group">School based group counseling</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_program">Program change</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_individual">School based individual counseling</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_problemsolve">Referral to problem solving team</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_safety">Referral for safety evaluation</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_sass">Referral for SASS</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_community">Community resource referral</label>
+        <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" name="ta_io_case">Case Study</label>
+        <label style="display:flex; align-items:flex-start; gap:6px;"><input type="checkbox" name="ta_io_other" style="margin-top:3px;">Other:<input type="text" class="other-input" name="ta_io_other_text"></label>
+      </div>
+
+      <div class="threat-section-title">Disposition</div>
+      <div>
+        <span class="field-label">Student Released to</span>
+        <input type="text" class="threat-line-input" name="ta_released_to">
+      </div>
+      <div style="margin-top: 8px;">
+        <span class="field-label">Student supervised the duration of evaluation by</span>
+        <input type="text" class="threat-line-input" name="ta_supervised_by">
+      </div>
+      <div style="margin-top: 10px;">
+        <span class="field-label">Follow-Up Notes</span>
+        <textarea class="summary-textarea" name="ta_followup"></textarea>
+      </div>
+    </div>
+
     <!-- Footer -->
     <div class="form-footer">
-      For inquiries and training information contact: Kelly Posner, Ph.D.<br>
-      New York State Psychiatric Institute, 1051 Riverside Drive, New York, New York, 10032; posnerk@nyspi.columbia.edu<br>
-      &copy; 2008 The Research Foundation for Mental Hygiene, Inc.
+      C-SSRS &copy; 2008 The Research Foundation for Mental Hygiene, Inc.<br>
+      Inquiries and training: Kelly Posner, Ph.D., New York State Psychiatric Institute,<br>
+      1051 Riverside Drive, New York, NY 10032; posnerk@nyspi.columbia.edu
     </div>
 
   </div>
@@ -773,83 +1608,116 @@
   function updateForm() {
     const q1 = getVal('q1');
     const q2 = getVal('q2');
-    const q3 = getVal('q3');
-    const q4 = getVal('q4');
-    const q5 = getVal('q5');
     const q6 = getVal('q6');
-    const q6sub = getVal('q6sub');
 
-    // Show/hide Q3-Q5 based on Q2
+    // Show/hide Q3-Q5 based on Q2; clear them if Q2 is no
     const conditionalRows = document.querySelectorAll('.conditional-row');
     conditionalRows.forEach(row => {
-      if (q2 === 'yes') {
-        row.classList.add('visible');
-      } else {
-        row.classList.remove('visible');
-        // Clear Q3-Q5 if Q2 is not yes
-        if (q2 === 'no') {
-          ['q3', 'q4', 'q5'].forEach(q => {
-            const radios = document.querySelectorAll(`input[name="${q}"]`);
-            radios.forEach(r => r.checked = false);
-          });
-        }
-      }
+      row.classList.toggle('visible', q2 === 'yes');
     });
+    if (q2 === 'no') {
+      ['q3', 'q4', 'q5'].forEach(q => {
+        document.querySelectorAll(`input[name="${q}"]`).forEach(r => r.checked = false);
+      });
+    }
 
-    // Show/hide Q6 sub-question row
+    // Show/hide Q6 sub-question row; clear sub if Q6 is not yes
     const q6SubRow = document.getElementById('q6-sub-row');
     if (q6 === 'yes') {
       q6SubRow.classList.add('visible');
     } else {
       q6SubRow.classList.remove('visible');
-      const radios = document.querySelectorAll('input[name="q6sub"]');
-      radios.forEach(r => r.checked = false);
+      document.querySelectorAll('input[name="q6sub"]').forEach(r => r.checked = false);
     }
 
-    // Calculate risk level
-    updateRisk(q1, q2, q3, q4, q5, q6, q6sub);
+    // Re-read after clearing so risk reflects the actual current state
+    updateRisk(q1, q2, getVal('q3'), getVal('q4'), getVal('q5'), q6, getVal('q6sub'));
   }
 
   function updateRisk(q1, q2, q3, q4, q5, q6, q6sub) {
     const lowEl = document.getElementById('risk-low');
     const modEl = document.getElementById('risk-moderate');
     const highEl = document.getElementById('risk-high');
+    const triageLow = document.getElementById('triage-low');
+    const triageMod = document.getElementById('triage-moderate');
+    const triageHigh = document.getElementById('triage-high');
 
     // Reset
     [lowEl, modEl, highEl].forEach(el => {
       el.classList.remove('active', 'none-selected');
     });
+    [triageLow, triageMod, triageHigh].forEach(el => el.classList.remove('active'));
 
     // Determine if any question has been answered
     const anyAnswered = q1 || q2 || q6;
 
+    let determined = null;
+
     if (!anyAnswered) {
       [lowEl, modEl, highEl].forEach(el => el.classList.add('none-selected'));
-      return;
+    } else if (q4 === 'yes' || q5 === 'yes' || (q6 === 'yes' && q6sub === 'yes')) {
+      highEl.classList.add('active');
+      triageHigh.classList.add('active');
+      determined = 'high';
+    } else if (q3 === 'yes' || (q6 === 'yes' && q6sub === 'no')) {
+      modEl.classList.add('active');
+      triageMod.classList.add('active');
+      determined = 'moderate';
+    } else if (q1 === 'yes' || q2 === 'yes') {
+      lowEl.classList.add('active');
+      triageLow.classList.add('active');
+      determined = 'low';
+    } else {
+      [lowEl, modEl, highEl].forEach(el => el.classList.add('none-selected'));
     }
 
-    // High risk: Q4 yes, Q5 yes, or (Q6 yes AND within past 3 months)
-    if (q4 === 'yes' || q5 === 'yes' || (q6 === 'yes' && q6sub === 'yes')) {
-      highEl.classList.add('active');
-    }
-    // Moderate risk: Q3 yes, or (Q6 yes AND not within past 3 months)
-    else if (q3 === 'yes' || (q6 === 'yes' && q6sub === 'no')) {
-      modEl.classList.add('active');
-    }
-    // Low risk: Q1 or Q2 yes only
-    else if (q1 === 'yes' || q2 === 'yes') {
-      lowEl.classList.add('active');
-    }
-    // All answered no
-    else {
-      [lowEl, modEl, highEl].forEach(el => el.classList.add('none-selected'));
+    // Sync Step 5 Documentation risk-level checkboxes (only auto-set if user
+    // hasn't already manually chosen a different combination)
+    syncDocRiskLevel(determined);
+  }
+
+  function syncDocRiskLevel(determined) {
+    const docHigh = document.getElementById('doc_risk_high');
+    const docMod = document.getElementById('doc_risk_mod');
+    const docLow = document.getElementById('doc_risk_low');
+    if (!docHigh._userTouched && !docMod._userTouched && !docLow._userTouched) {
+      docHigh.checked = determined === 'high';
+      docMod.checked = determined === 'moderate';
+      docLow.checked = determined === 'low';
     }
   }
 
+  ['doc_risk_high', 'doc_risk_mod', 'doc_risk_low'].forEach(id => {
+    const el = document.getElementById(id);
+    el._userTouched = false;
+    el.addEventListener('change', () => { el._userTouched = true; });
+  });
+
+  function updateIntensity() {
+    const fields = ['int_freq', 'int_dur', 'int_ctrl', 'int_det', 'int_rsn'];
+    const cellIds = ['score_freq', 'score_dur', 'score_ctrl', 'score_det', 'score_rsn'];
+    let total = 0;
+    let anyAnswered = false;
+    fields.forEach((name, i) => {
+      const v = getVal(name);
+      const cell = document.getElementById(cellIds[i]);
+      if (v !== null) {
+        cell.textContent = v;
+        total += parseInt(v, 10);
+        anyAnswered = true;
+      } else {
+        cell.textContent = '—';
+      }
+    });
+    document.getElementById('score_total').textContent = anyAnswered ? String(total) : '—';
+  }
+
   function clearForm() {
+    if (!confirm('Clear all fields on this form?')) return;
     document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
-    document.getElementById('patient-name').value = '';
-    document.getElementById('clinician-name').value = '';
+    document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+    document.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+    document.querySelectorAll('textarea').forEach(t => t.value = '');
     document.getElementById('eval-date').valueAsDate = new Date();
 
     document.querySelectorAll('.conditional-row').forEach(r => r.classList.remove('visible'));
@@ -860,6 +1728,14 @@
      document.getElementById('risk-high')].forEach(el => {
       el.classList.remove('active');
       el.classList.add('none-selected');
+    });
+    document.querySelectorAll('.triage-row').forEach(r => r.classList.remove('active'));
+
+    ['score_freq', 'score_dur', 'score_ctrl', 'score_det', 'score_rsn', 'score_total']
+      .forEach(id => document.getElementById(id).textContent = '—');
+
+    ['doc_risk_high', 'doc_risk_mod', 'doc_risk_low'].forEach(id => {
+      document.getElementById(id)._userTouched = false;
     });
   }
 </script>
